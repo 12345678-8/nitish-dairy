@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nitish Dairy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f9f4;
+            text-align: center;
+        }
+
+        h1 {
+            background: green;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        .product {
+            background: white;
+            margin: 15px auto;
+            padding: 20px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .admin {
+            margin-top: 40px;
+            background: #fff;
+            padding: 20px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+            width: 80px;
+        }
+
+        .whatsapp {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Welcome to Nitish Dairy 🥛</h1>
+
+<div class="container">
+
+    <div class="product">
+        <h2>Milk</h2>
+        <p class="price">₹ <span id="milkPrice">45</span> per litre</p>
+        <button onclick="order('Milk')">Order Now</button>
+    </div>
+
+    <div class="product">
+        <h2>Ghee</h2>
+        <p class="price">₹ <span id="gheePrice">560</span> per kg</p>
+        <button onclick="order('Ghee')">Order Now</button>
+    </div>
+
+    <div class="product">
+        <h2>Curd</h2>
+        <p class="price">₹ <span id="curdPrice">58</span> per kg</p>
+        <button onclick="order('Curd')">Order Now</button>
+    </div>
+
+</div>
+
+<div class="whatsapp">
+    <a href="https://wa.me/919999999999" target="_blank">
+        <button>Contact on WhatsApp</button>
+    </a>
+</div>
+
+<div class="admin">
+    <h3>Admin Panel (Change Rates)</h3>
+    Milk: <input type="number" id="newMilk">
+    Ghee: <input type="number" id="newGhee">
+    Curd: <input type="number" id="newCurd">
+    <br>
+    <button onclick="updateRates()">Update Rates</button>
+</div>
+
+<script>
+function order(product) {
+    alert("Thank you for ordering " + product + " from Nitish Dairy!");
+}
+
+function updateRates() {
+    var milk = document.getElementById("newMilk").value;
+    var ghee = document.getElementById("newGhee").value;
+    var curd = document.getElementById("newCurd").value;
+
+    if (milk) document.getElementById("milkPrice").innerText = milk;
+    if (ghee) document.getElementById("gheePrice").innerText = ghee;
+    if (curd) document.getElementById("curdPrice").innerText = curd;
+
+    alert("Rates Updated Successfully!");
+}
+</script>
+
+</body>
+</html>
